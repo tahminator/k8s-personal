@@ -17,6 +17,13 @@ spec:
       labels:
         app: spring-react-example
     spec:
+      tolerations:
+        - key: prod
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        prod: "true"
       containers:
         - name: spring-react-example
           image: tahminator/spring-react-example

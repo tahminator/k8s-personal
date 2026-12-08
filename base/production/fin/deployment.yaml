@@ -18,8 +18,14 @@ spec:
         app: fin
         version: "N/A"
     spec:
+      tolerations:
+        - key: prod
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
       nodeSelector:
         kubernetes.io/arch: amd64
+        prod: "true"
       containers:
         - name: fin
           image: tahminator/fin

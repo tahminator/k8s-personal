@@ -21,6 +21,13 @@ spec:
         app: instalock-web
         version: "N/A"
     spec:
+      tolerations:
+        - key: prod
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        prod: "true"
       containers:
         - name: instalock-web
           image: tahminator/instalock-web

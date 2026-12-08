@@ -20,6 +20,13 @@ spec:
       labels:
         app: portfolio
     spec:
+      tolerations:
+        - key: prod
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        prod: "true"
       containers:
         - name: portfolio
           image: tahminator/portfolio
