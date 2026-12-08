@@ -18,6 +18,13 @@ spec:
         app: excalidash-backend
         version: "N/A"
     spec:
+      tolerations:
+        - key: prod
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        prod: "true"
       containers:
         - name: excalidash-backend
           image: zimengxiong/excalidash-backend

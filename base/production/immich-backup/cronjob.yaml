@@ -18,6 +18,13 @@ spec:
       template:
         spec:
           restartPolicy: OnFailure
+          tolerations:
+            - key: prod
+              operator: Equal
+              value: "true"
+              effect: NoSchedule
+          nodeSelector:
+            prod: "true"
           containers:
             - name: backup
               image: alpine:3.24

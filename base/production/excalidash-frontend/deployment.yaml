@@ -21,6 +21,13 @@ spec:
         app: excalidash-frontend
         version: "N/A"
     spec:
+      tolerations:
+        - key: prod
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        prod: "true"
       containers:
         - name: excalidash-frontend
           image: zimengxiong/excalidash-frontend

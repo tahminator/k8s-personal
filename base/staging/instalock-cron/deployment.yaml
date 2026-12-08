@@ -16,6 +16,13 @@ spec:
         app: instalock-cron
         version: "N/A"
     spec:
+      tolerations:
+        - key: stg
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        stg: "true"
       containers:
         - name: instalock-cron
           image: tahminator/instalock-cron

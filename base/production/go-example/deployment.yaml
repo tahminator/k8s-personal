@@ -17,6 +17,13 @@ spec:
       labels:
         app: go-example
     spec:
+      tolerations:
+        - key: prod
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        prod: "true"
       containers:
         - name: go-example
           image: tahminator/go-example

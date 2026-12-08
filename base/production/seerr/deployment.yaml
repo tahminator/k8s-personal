@@ -18,6 +18,13 @@ spec:
         app: seerr
         version: "N/A"
     spec:
+      tolerations:
+        - key: prod
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        prod: "true"
       securityContext:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
