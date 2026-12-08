@@ -19,14 +19,6 @@ spec:
       retries: 3
   # https://github.com/immich-app/immich-charts/blob/main/charts/immich/values.yaml
   values:
-    defaultPodOptions:
-      tolerations:
-        - key: prodstg
-          operator: Equal
-          value: "true"
-          effect: NoSchedule
-      nodeSelector:
-        prod: "true"
     controllers:
       main:
         strategy: Recreate

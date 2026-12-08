@@ -18,13 +18,6 @@ spec:
         app: vaultwarden
         version: "N/A"
     spec:
-      tolerations:
-        - key: prodstg
-          operator: Equal
-          value: "true"
-          effect: NoSchedule
-      nodeSelector:
-        prod: "true"
       containers:
         - name: vaultwarden
           image: vaultwarden/server
