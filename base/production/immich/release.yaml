@@ -21,7 +21,7 @@ spec:
   values:
     defaultPodOptions:
       tolerations:
-        - key: prod
+        - key: prodstg
           operator: Equal
           value: "true"
           effect: NoSchedule

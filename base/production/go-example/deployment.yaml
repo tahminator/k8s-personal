@@ -18,7 +18,7 @@ spec:
         app: go-example
     spec:
       tolerations:
-        - key: prod
+        - key: prodstg
           operator: Equal
           value: "true"
           effect: NoSchedule
