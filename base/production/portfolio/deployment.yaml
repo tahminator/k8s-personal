@@ -21,7 +21,7 @@ spec:
         app: portfolio
     spec:
       tolerations:
-        - key: prod
+        - key: prodstg
           operator: Equal
           value: "true"
           effect: NoSchedule

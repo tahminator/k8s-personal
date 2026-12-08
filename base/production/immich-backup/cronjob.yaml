@@ -19,7 +19,7 @@ spec:
         spec:
           restartPolicy: OnFailure
           tolerations:
-            - key: prod
+            - key: prodstg
               operator: Equal
               value: "true"
               effect: NoSchedule

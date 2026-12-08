@@ -22,7 +22,7 @@ spec:
         version: "N/A"
     spec:
       tolerations:
-        - key: prod
+        - key: prodstg
           operator: Equal
           value: "true"
           effect: NoSchedule
