@@ -54,7 +54,11 @@ spec:
           respondingTimeouts:
             readTimeout: 600s
             idleTimeout: 600s
-      # private entrypoint: only published on the tailnet by traefik-tailscale-ingress, never on the public LoadBalancer
+      # private entrypoints: only published on the tailnet by traefik-tailscale-ingress, never on the public LoadBalancer
+      tailnetweb:
+        port: 8001
+        expose:
+          default: false
       tailnet:
         port: 8444
         expose:
