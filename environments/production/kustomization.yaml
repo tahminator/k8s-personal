@@ -16,3 +16,4 @@ resources:
   - ./immich
   - ./immich-backup
   - ./fin
+  - ./paseo-relay

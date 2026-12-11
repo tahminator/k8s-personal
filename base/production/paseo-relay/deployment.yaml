@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paseo-relay
+  namespace: production
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  replicas: 1
+  # a single unclustered node owns every serverId; overlapping pods would split daemons from clients
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: paseo-relay
+  template:
+    metadata:
+      labels:
+        app: paseo-relay
+        version: "N/A"
+    spec:
+      tolerations:
+        - key: prodstg
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        prod: "true"
+      containers:
+        - name: paseo-relay
+          image: ghcr.io/getpaseo/paseo-relay
+          ports:
+            - containerPort: 4000
+          env:
+            - name: PASEO_RELAY_HOST
+              value: 0.0.0.0
+            - name: PASEO_RELAY_PORT
+              value: "4000"
+            # upstream image sets no locale; BEAM warns about latin1 filename encoding otherwise
+            - name: LANG
+              value: C.UTF-8
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 4000
+            initialDelaySeconds: 5
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 4000
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 5
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
