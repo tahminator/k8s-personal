@@ -7,3 +7,5 @@ resources:
   - ./middleware
   - ./instalock-app
   - ./instalock-cron
+  - ./paseo-relay
+  - ./paseo-relay-adapter

@@ -6,10 +6,14 @@ metadata:
   annotations:
     reloader.stakater.com/auto: "true"
 spec:
-  replicas: 1
-  # a single unclustered node owns every serverId; overlapping pods would split daemons from clients
+  # pods cluster over Erlang distribution and each owns a disjoint set of serverIds;
+  # paseo-relay-adapter replays upgrades that land on a non-owner (409) to the owning pod
+  replicas: 3
   strategy:
-    type: Recreate
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: paseo-relay
@@ -38,7 +42,14 @@ spec:
               type: RuntimeDefault
           ports:
             - containerPort: 4000
+          envFrom:
+            - secretRef:
+                name: paseo-relay-production-secrets
           env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
             - name: PASEO_RELAY_HOST
               value: 0.0.0.0
             - name: PASEO_RELAY_PORT
@@ -46,6 +57,22 @@ spec:
             # upstream image sets no locale; BEAM warns about latin1 filename encoding otherwise
             - name: LANG
               value: C.UTF-8
+            - name: RELEASE_DISTRIBUTION
+              value: name
+            - name: RELEASE_NODE
+              value: paseo_relay@$(POD_IP)
+            - name: PASEO_RELAY_CLUSTER_QUERY
+              value: paseo-relay-headless.production.svc.cluster.local
+            - name: PASEO_RELAY_OWNERSHIP_TARGET
+              value: $(POD_IP):4000
+          lifecycle:
+            preStop:
+              exec:
+                # stop new session claims, then let endpoints drop this pod before SIGTERM closes its sockets
+                command:
+                  - sh
+                  - -c
+                  - /app/bin/paseo_relay rpc 'PaseoRelay.Drain.begin()'; sleep 10
           readinessProbe:
             httpGet:
               path: /ready
@@ -67,5 +94,5 @@ spec:
               cpu: 10m
               memory: 128Mi
             limits:
-              cpu: 500m
+              cpu: 750m
               memory: 512Mi

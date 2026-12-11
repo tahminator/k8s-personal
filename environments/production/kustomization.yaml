@@ -18,3 +18,4 @@ resources:
   - ./immich-backup
   - ./fin
   - ./paseo-relay
+  - ./paseo-relay-adapter

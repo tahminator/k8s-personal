@@ -20,3 +20,4 @@ spec:
     - name: cert-manager-issuer-infrastructure
     - name: traefik-infrastructure
     - name: middleware-production
+    - name: paseo-relay-adapter-production

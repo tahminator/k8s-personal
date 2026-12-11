@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: paseo-relay-headless
+  namespace: production
+spec:
+  clusterIP: None
+  # draining pods must stay discoverable so peers keep routing to the sessions they still own
+  publishNotReadyAddresses: true
+  selector:
+    app: paseo-relay
+  ports:
+    - name: epmd
+      protocol: TCP
+      port: 4369

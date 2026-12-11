@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paseo-relay-adapter
+  namespace: staging
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: paseo-relay-adapter
+  template:
+    metadata:
+      labels:
+        app: paseo-relay-adapter
+        version: "N/A"
+    spec:
+      tolerations:
+        - key: prodstg
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        stg: "true"
+      containers:
+        - name: caddy
+          image: caddy
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: config
+              mountPath: /etc/caddy
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+      volumes:
+        - name: config
+          configMap:
+            name: paseo-relay-adapter

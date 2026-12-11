@@ -29,7 +29,7 @@ spec:
       middlewares:
         - name: basic-rate-limit
       services:
-        - name: paseo-relay
+        - name: paseo-relay-adapter
           port: 80
     - match: Host(`abc2.tahmid.io`) && (Path(`/metrics`) || Path(`/ready`))
       kind: Rule
