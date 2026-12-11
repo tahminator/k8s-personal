@@ -26,6 +26,13 @@ spec:
       containers:
         - name: instalock-cron
           image: tahminator/instalock-cron
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 3051
           readinessProbe:

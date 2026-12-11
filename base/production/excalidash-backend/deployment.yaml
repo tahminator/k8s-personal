@@ -21,6 +21,11 @@ spec:
       containers:
         - name: excalidash-backend
           image: zimengxiong/excalidash-backend
+          # entrypoint starts as root and su-execs to the nodejs user, which needs SETUID/SETGID
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 8000
           env:

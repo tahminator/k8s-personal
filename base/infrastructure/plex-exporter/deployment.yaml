@@ -18,6 +18,13 @@ spec:
       containers:
         - name: plex-exporter
           image: ghcr.io/axsuul/plex-media-server-exporter:latest
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - name: metrics
               containerPort: 9594

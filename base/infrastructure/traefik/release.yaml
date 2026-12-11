@@ -54,17 +54,27 @@ spec:
           respondingTimeouts:
             readTimeout: 600s
             idleTimeout: 600s
+      # private entrypoint: only published on the tailnet by traefik-tailscale-ingress, never on the public LoadBalancer
+      tailnet:
+        port: 8444
+        expose:
+          default: false
+        http:
+          tls:
+            enabled: true
+        transport:
+          respondingTimeouts:
+            readTimeout: 600s
+            idleTimeout: 600s
       postgres:
         port: 5432
         expose:
-          default: true
-        exposedPort: 5432
+          default: false
         protocol: TCP
       redis:
         port: 6379
         expose:
-          default: true
-        exposedPort: 6379
+          default: false
         protocol: TCP
       rustdesk:
         port: 21118

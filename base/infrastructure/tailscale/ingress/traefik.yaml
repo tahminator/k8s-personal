@@ -14,7 +14,15 @@ spec:
   ports:
     - name: websecure
       port: 443
-      targetPort: websecure
+      targetPort: tailnet
+      protocol: TCP
+    - name: postgres
+      port: 5432
+      targetPort: postgres
+      protocol: TCP
+    - name: redis
+      port: 6379
+      targetPort: redis
       protocol: TCP
     - name: rustdesk
       port: 21118

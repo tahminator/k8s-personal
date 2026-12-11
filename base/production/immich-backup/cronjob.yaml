@@ -21,6 +21,11 @@ spec:
           containers:
             - name: backup
               image: alpine:3.24
+              # runs `apk add` as root at startup, so default capabilities are kept
+              securityContext:
+                allowPrivilegeEscalation: false
+                seccompProfile:
+                  type: RuntimeDefault
               env:
                 - name: ENDPOINT
                   value: https://01da7479fc3f52bc6825dd054239f0aa.r2.cloudflarestorage.com

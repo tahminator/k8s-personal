@@ -31,6 +31,13 @@ spec:
       containers:
         - name: instalock-web
           image: tahminator/instalock-web
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 3050
           readinessProbe:
