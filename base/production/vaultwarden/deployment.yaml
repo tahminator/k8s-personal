@@ -21,6 +21,15 @@ spec:
       containers:
         - name: vaultwarden
           image: vaultwarden/server
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - NET_BIND_SERVICE
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 80
           env:
@@ -29,7 +38,7 @@ spec:
             - name: ROCKET_PORT
               value: "80"
             - name: SIGNUPS_ALLOWED
-              value: "true"
+              value: "false"
           envFrom:
             - secretRef:
                 name: vaultwarden-production-secrets

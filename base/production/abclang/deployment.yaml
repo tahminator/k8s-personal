@@ -26,6 +26,11 @@ spec:
       containers:
         - name: abclang
           image: tahminator/abclang
+          # nginx master runs as root and needs its default capabilities to bind :80 and drop to the worker user
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 80
           readinessProbe:

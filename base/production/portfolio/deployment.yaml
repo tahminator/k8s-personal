@@ -30,6 +30,16 @@ spec:
       containers:
         - name: portfolio
           image: tahminator/portfolio
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 3000
           readinessProbe:

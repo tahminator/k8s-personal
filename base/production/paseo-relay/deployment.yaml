@@ -29,6 +29,13 @@ spec:
       containers:
         - name: paseo-relay
           image: ghcr.io/getpaseo/paseo-relay
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 4000
           env:

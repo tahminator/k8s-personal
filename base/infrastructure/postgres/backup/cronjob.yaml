@@ -19,6 +19,13 @@ spec:
           containers:
             - name: backup
               image: tahminator/pg-aws:18
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
               env:
                 - name: PGHOST
                   value: postgres

@@ -27,6 +27,13 @@ spec:
       containers:
         - name: go-example
           image: tahminator/go-example
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 8080
           readinessProbe:

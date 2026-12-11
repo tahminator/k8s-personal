@@ -21,6 +21,13 @@ spec:
       containers:
         - name: redis
           image: redis # replaced from kustomization.yaml
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           command:
             - redis-server
             - "--requirepass"

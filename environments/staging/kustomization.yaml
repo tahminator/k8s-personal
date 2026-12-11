@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - quota.yaml
+  - networkpolicy.yaml
   - ./middleware
   - ./instalock-app
   - ./instalock-cron
