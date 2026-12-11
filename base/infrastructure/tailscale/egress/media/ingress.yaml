@@ -1,6 +1,23 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
+  name: media-tailnetweb
+  namespace: infrastructure
+spec:
+  entryPoints:
+    - tailnetweb
+  routes:
+    - match: Host(`media.tahmid.io`) && PathPrefix(`/`)
+      kind: Rule
+      middlewares:
+        - name: redirect-to-https
+      services:
+        - name: media-egress
+          port: 8096
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
   name: media-tailnet
   namespace: infrastructure
 spec:

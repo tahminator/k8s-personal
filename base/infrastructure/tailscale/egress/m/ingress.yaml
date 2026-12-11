@@ -1,6 +1,23 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
+  name: m-tailnetweb
+  namespace: infrastructure
+spec:
+  entryPoints:
+    - tailnetweb
+  routes:
+    - match: Host(`m.tahmid.io`) && PathPrefix(`/`)
+      kind: Rule
+      middlewares:
+        - name: redirect-to-https
+      services:
+        - name: m-egress
+          port: 7878
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
   name: m-tailnet
   namespace: infrastructure
 spec:
