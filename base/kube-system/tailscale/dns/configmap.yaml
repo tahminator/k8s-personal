@@ -23,6 +23,7 @@ data:
             100.72.23.242 img.tahmid.io
             100.72.23.242 db.tahmid.io
             100.72.23.242 redis.tahmid.io
+            100.72.23.242 grafana.tahmid.io
             fallthrough
         }
         forward . 1.1.1.1
