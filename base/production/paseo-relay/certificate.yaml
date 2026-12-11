@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: production-paseo-relay-tls
+  namespace: production
+spec:
+  secretName: production-paseo-relay-tls
+  dnsNames:
+    - abc2.tahmid.io
+  issuerRef:
+    name: letsencrypt
+    kind: ClusterIssuer
