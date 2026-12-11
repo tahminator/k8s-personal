@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: staging-paseo-relay-tls
+  namespace: staging
+spec:
+  secretName: staging-paseo-relay-tls
+  dnsNames:
+    - stg.abc2.tahmid.io
+  issuerRef:
+    name: letsencrypt
+    kind: ClusterIssuer
