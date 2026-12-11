@@ -1,28 +1,11 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: grafana-web
+  name: grafana-tailnet
   namespace: infrastructure
 spec:
   entryPoints:
-    - web
-  routes:
-    - match: Host(`grafana.tahmid.io`) && PathPrefix(`/`)
-      kind: Rule
-      middlewares:
-        - name: redirect-to-https
-      services:
-        - name: kube-prometheus-stack-grafana
-          port: 80
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: grafana-websecure
-  namespace: infrastructure
-spec:
-  entryPoints:
-    - websecure
+    - tailnet
   routes:
     - match: Host(`grafana.tahmid.io`) && PathPrefix(`/`)
       kind: Rule
