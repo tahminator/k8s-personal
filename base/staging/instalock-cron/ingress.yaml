@@ -1,11 +1,11 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: instalock-cron-web
+  name: instalock-cron-tailnetweb
   namespace: staging
 spec:
   entryPoints:
-    - web
+    - tailnetweb
   routes:
     - match: Host(`internal.staging.instalock.app`) && PathPrefix(`/`)
       kind: Rule
@@ -18,11 +18,11 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: instalock-cron-websecure
+  name: instalock-cron-tailnet
   namespace: staging
 spec:
   entryPoints:
-    - websecure
+    - tailnet
   routes:
     - match: Host(`internal.staging.instalock.app`) && PathPrefix(`/api/metrics`)
       kind: Rule
