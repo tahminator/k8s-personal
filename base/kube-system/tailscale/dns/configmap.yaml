@@ -30,3 +30,14 @@ data:
         forward . 1.1.1.1
         errors
     }
+  instalock.app.server: |
+    instalock.app:53 {
+        hosts {
+            # 100.72.23.242 = infrastructure-traefik-tailscale-ingress (ProxyGroup service)
+            100.72.23.242 internal.staging.instalock.app
+            100.72.23.242 internal.instalock.app
+            fallthrough
+        }
+        forward . 1.1.1.1
+        errors
+    }
