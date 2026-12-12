@@ -12,7 +12,7 @@ commonLabels:
   environment: production
 images:
   - name: tahminator/fin
-    newTag: staging-c4f494b
+    newTag: 1.0.41
 
 replacements:
   - source:
