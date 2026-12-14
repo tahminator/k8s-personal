@@ -12,7 +12,7 @@ commonLabels:
   environment: production
 images:
   - name: tahminator/fin
-    newTag: 1.0.87
+    newTag: 1.0.88
 
 replacements:
   - source:
