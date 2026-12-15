@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eml
+  namespace: production
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: eml
+  template:
+    metadata:
+      labels:
+        app: eml
+        version: "N/A"
+    spec:
+      tolerations:
+        - key: prodstg
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        prod: "true"
+      containers:
+        - name: eml
+          image: tahminator/eml
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: APP_ENV
+              value: production
+            - name: HTTP_ADDR
+              value: ":8080"
+            - name: PUBLIC_URL
+              value: https://eml.tahmid.io
+            - name: STATIC_DIR
+              value: /app/static
+            - name: COOKIE_DOMAIN
+              value: eml.tahmid.io
+            - name: COOKIE_SECURE
+              value: "true"
+            - name: VERSION
+              value: "N/A"
+          envFrom:
+            - secretRef:
+                name: eml-production-secrets
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 50m
+            limits:
+              memory: 512Mi
+              cpu: 1000m

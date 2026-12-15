@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: production-eml-tls
+  namespace: production
+spec:
+  secretName: production-eml-tls
+  dnsNames:
+    - eml.tahmid.io
+  issuerRef:
+    name: letsencrypt
+    kind: ClusterIssuer

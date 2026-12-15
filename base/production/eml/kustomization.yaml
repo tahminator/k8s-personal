@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - secrets.yaml
+  - service.yaml
+  - monitor.yaml
+  - certificate.yaml
+  - ingress.yaml
+commonLabels:
+  app: eml
+  environment: production
+images:
+  - name: tahminator/eml
+    newTag: changeme
+
+replacements:
+  - source:
+      kind: Deployment
+      name: eml
+      fieldPath: spec.template.spec.containers.[name=eml].image
+      options:
+        delimiter: ":"
+        index: 1
+    targets:
+      - select:
+          kind: Deployment
+          name: eml
+        fieldPaths:
+          - spec.template.spec.containers.[name=eml].env.[name=VERSION].value
+          - spec.template.metadata.labels.version
