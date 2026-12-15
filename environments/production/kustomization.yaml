@@ -17,5 +17,6 @@ resources:
   - ./immich
   - ./immich-backup
   - ./fin
+  - ./eml
   - ./paseo-relay
   - ./paseo-relay-adapter
