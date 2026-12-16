@@ -47,6 +47,8 @@ spec:
               value: "true"
             - name: VERSION
               value: "N/A"
+            - name: CAL_URL
+              value: "https://cal.tahmid.io"
           envFrom:
             - secretRef:
                 name: eml-production-secrets
