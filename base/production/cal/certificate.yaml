@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: production-cal-tls
+  namespace: production
+spec:
+  secretName: production-cal-tls
+  dnsNames:
+    - cal.tahmid.io
+  issuerRef:
+    name: letsencrypt
+    kind: ClusterIssuer
