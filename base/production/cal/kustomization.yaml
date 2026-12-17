@@ -12,7 +12,7 @@ commonLabels:
   environment: production
 images:
   - name: tahminator/cal
-    newTag: 2.0.15
+    newTag: staging-09d156c
 
 replacements:
   - source:
