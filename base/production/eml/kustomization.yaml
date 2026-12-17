@@ -12,7 +12,7 @@ commonLabels:
   environment: production
 images:
   - name: tahminator/eml
-    newTag: 2.0.19
+    newTag: staging-885dfac
 
 replacements:
   - source:
