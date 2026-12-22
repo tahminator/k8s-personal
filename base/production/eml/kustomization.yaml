@@ -12,7 +12,7 @@ commonLabels:
   environment: production
 images:
   - name: tahminator/eml
-    newTag: 2.0.23
+    newTag: 2.0.24
 
 replacements:
   - source:
