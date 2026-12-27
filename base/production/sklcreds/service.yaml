@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sklcreds
+  namespace: production
+spec:
+  type: ClusterIP
+  selector:
+    app: sklcreds
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http
