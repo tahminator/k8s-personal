@@ -12,7 +12,7 @@ commonLabels:
   environment: production
 images:
   - name: tahminator/sklcreds
-    newTag: sha-2b2da4e1f99a1913b543c046ab96f32b09e88def
+    newTag: staging-2b2da4e
 
 replacements:
   - source:
