@@ -49,6 +49,8 @@ spec:
               value: "N/A"
             - name: CAL_URL
               value: "https://cal.tahmid.io"
+            - name: DATABASE_URL
+              value: postgres://$(POSTGRES_USERNAME):$(POSTGRES_PASSWORD)@$(POSTGRES_HOST):$(POSTGRES_PORT)/$(POSTGRES_DATABASE)?sslmode=require
           envFrom:
             - secretRef:
                 name: eml-production-secrets

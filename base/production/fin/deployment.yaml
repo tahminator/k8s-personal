@@ -47,6 +47,8 @@ spec:
               value: "true"
             - name: VERSION
               value: "N/A"
+            - name: DATABASE_URL
+              value: postgres://$(POSTGRES_USERNAME):$(POSTGRES_PASSWORD)@$(POSTGRES_HOST):$(POSTGRES_PORT)/$(POSTGRES_DATABASE)?sslmode=require
           envFrom:
             - secretRef:
                 name: fin-production-secrets
