@@ -18,6 +18,7 @@ spec:
         app: sklcreds
         version: "N/A"
     spec:
+      serviceAccountName: sklcreds
       tolerations:
         - key: prodstg
           operator: Equal
@@ -52,6 +53,14 @@ spec:
           envFrom:
             - secretRef:
                 name: sklcreds-production-secrets
+          # the app serves HTTP only after auth hands out its keys; give it 15 minutes before the liveness probe starts
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 90
           readinessProbe:
             httpGet:
               path: /readyz
@@ -68,12 +77,16 @@ spec:
             failureThreshold: 3
           securityContext:
             runAsNonRoot: true
-            allowPrivilegeEssklcredsation: false
+            allowPrivilegeEscalation: false
             capabilities:
               drop:
                 - ALL
             seccompProfile:
               type: RuntimeDefault
+          volumeMounts:
+            - name: auth-token
+              mountPath: /var/run/secrets/tokens
+              readOnly: true
           resources:
             requests:
               memory: 128Mi
@@ -81,3 +94,11 @@ spec:
             limits:
               memory: 512Mi
               cpu: 1000m
+      volumes:
+        - name: auth-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: auth
+                  expirationSeconds: 600
+                  path: auth

@@ -4,7 +4,13 @@ metadata:
   name: deny-from-staging
   namespace: production
 spec:
-  podSelector: {}
+  # auth has its own policy below, so this one cannot open its internal port
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: NotIn
+        values:
+          - auth
   policyTypes:
     - Ingress
   ingress:
@@ -20,3 +26,45 @@ spec:
             cidr: 0.0.0.0/0
             except:
               - 10.42.0.0/16
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: auth
+  namespace: production
+spec:
+  podSelector:
+    matchLabels:
+      app: auth
+  policyTypes:
+    - Ingress
+  ingress:
+    # public listener: the same sources deny-from-staging allows (Traefik and Prometheus in infrastructure, kubelet probes)
+    - ports:
+        - protocol: TCP
+          port: 8080
+      from:
+        - namespaceSelector:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: NotIn
+                values:
+                  - staging
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.42.0.0/16
+    # internal listener (app secrets): only the apps' pods
+    - ports:
+        - protocol: TCP
+          port: 8081
+      from:
+        - podSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - cal
+                  - eml
+                  - fin
+                  - sklcreds

@@ -20,5 +20,6 @@ resources:
   - ./eml
   - ./cal
   - ./sklcreds
+  - ./auth
   - ./paseo-relay
   - ./paseo-relay-adapter

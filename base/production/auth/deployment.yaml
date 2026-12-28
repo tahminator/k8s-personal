@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth
+  namespace: production
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: auth
+  template:
+    metadata:
+      labels:
+        app: auth
+        version: "N/A"
+    spec:
+      serviceAccountName: auth
+      tolerations:
+        - key: prodstg
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        prod: "true"
+      containers:
+        - name: auth
+          image: tahminator/auth
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: internal
+              containerPort: 8081
+          env:
+            - name: APP_ENV
+              value: production
+            - name: HTTP_ADDR
+              value: ":8080"
+            - name: INTERNAL_HTTP_ADDR
+              value: ":8081"
+            - name: PUBLIC_URL
+              value: https://auth.tahmid.io
+            - name: STATIC_DIR
+              value: /app/static
+            - name: COOKIE_DOMAIN
+              value: auth.tahmid.io
+            - name: COOKIE_SECURE
+              value: "true"
+            - name: SSO_CLIENTS
+              value: cal=https://cal.tahmid.io,eml=https://eml.tahmid.io,fin=https://fin.tahmid.io,sklcreds=https://sklcreds.tahmid.io
+            - name: SSO_GOOGLE_CLIENTS
+              value: cal,eml
+            - name: VERSION
+              value: "N/A"
+            - name: DATABASE_URL
+              value: postgres://$(POSTGRES_USERNAME):$(POSTGRES_PASSWORD)@$(POSTGRES_HOST):$(POSTGRES_PORT)/$(POSTGRES_DATABASE)?sslmode=require
+          envFrom:
+            - secretRef:
+                name: auth-production-secrets
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 50m
+            limits:
+              memory: 512Mi
+              cpu: 1000m
