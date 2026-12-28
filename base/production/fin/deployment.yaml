@@ -53,6 +53,14 @@ spec:
           envFrom:
             - secretRef:
                 name: fin-production-secrets
+          # the app serves HTTP only after auth hands out its keys; give it 15 minutes before the liveness probe starts
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 90
           readinessProbe:
             httpGet:
               path: /readyz
@@ -92,5 +100,5 @@ spec:
             sources:
               - serviceAccountToken:
                   audience: auth
-                  expirationSeconds: 3600
+                  expirationSeconds: 600
                   path: auth
