@@ -18,6 +18,7 @@ spec:
         app: cal
         version: "N/A"
     spec:
+      serviceAccountName: cal
       tolerations:
         - key: prodstg
           operator: Equal
@@ -76,6 +77,10 @@ spec:
                 - ALL
             seccompProfile:
               type: RuntimeDefault
+          volumeMounts:
+            - name: auth-token
+              mountPath: /var/run/secrets/tokens
+              readOnly: true
           resources:
             requests:
               memory: 128Mi
@@ -83,3 +88,11 @@ spec:
             limits:
               memory: 512Mi
               cpu: 1000m
+      volumes:
+        - name: auth-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: auth
+                  expirationSeconds: 3600
+                  path: auth
