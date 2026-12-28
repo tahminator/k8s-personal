@@ -1,0 +1,32 @@
+# public listener, routed by the ingress
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-web
+  namespace: production
+spec:
+  type: ClusterIP
+  selector:
+    app: auth
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http
+---
+# internal listener (app secrets), cluster only; the apps reach it at the default
+# SSO_INTERNAL_URL http://auth.production.svc:8081 and no ingress routes to it
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth
+  namespace: production
+spec:
+  type: ClusterIP
+  selector:
+    app: auth
+  ports:
+    - name: internal
+      protocol: TCP
+      port: 8081
+      targetPort: internal
