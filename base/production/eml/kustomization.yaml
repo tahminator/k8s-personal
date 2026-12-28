@@ -12,7 +12,7 @@ commonLabels:
   environment: production
 images:
   - name: tahminator/eml
-    newTag: staging-78c90be
+    newTag: 2.0.30
 
 replacements:
   - source:
