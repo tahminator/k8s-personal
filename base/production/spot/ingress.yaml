@@ -1,0 +1,40 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: spot-web
+  namespace: production
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`spot.tahmid.io`) && PathPrefix(`/`)
+      kind: Rule
+      middlewares:
+        - name: redirect-to-https
+      services:
+        - name: spot
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: spot-websecure
+  namespace: production
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`spot.tahmid.io`) && PathPrefix(`/metrics`)
+      kind: Rule
+      middlewares:
+        - name: basic-auth
+      services:
+        - name: spot
+          port: 80
+    - match: Host(`spot.tahmid.io`) && PathPrefix(`/`)
+      kind: Rule
+      services:
+        - name: spot
+          port: 80
+  tls:
+    secretName: production-spot-tls
