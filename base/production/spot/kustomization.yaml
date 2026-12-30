@@ -12,7 +12,7 @@ commonLabels:
   environment: production
 images:
   - name: tahminator/spot
-    newTag: sha-e7067dc13f4fcaa11a4d2be038cf442c3b66d341
+    newTag: staging-e7067dc
 
 replacements:
   - source:
