@@ -8,7 +8,10 @@ metadata:
 spec:
   replicas: 1
   strategy:
-    type: Recreate
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: sklcreds
@@ -56,9 +59,15 @@ spec:
             httpGet:
               path: /readyz
               port: http
-            periodSeconds: 15
+            periodSeconds: 2
             timeoutSeconds: 5
-            failureThreshold: 3
+            # tolerate about 45 seconds of failures, since no other replica can take over
+            failureThreshold: 22
+          # keep serving while Traefik drops this pod from its endpoints
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
           livenessProbe:
             httpGet:
               path: /healthz
@@ -68,7 +77,7 @@ spec:
             failureThreshold: 3
           securityContext:
             runAsNonRoot: true
-            allowPrivilegeEssklcredsation: false
+            allowPrivilegeEscalation: false
             capabilities:
               drop:
                 - ALL
