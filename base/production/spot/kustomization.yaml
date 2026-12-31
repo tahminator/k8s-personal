@@ -12,7 +12,7 @@ commonLabels:
   environment: production
 images:
   - name: tahminator/spot
-    newTag: staging-63f4e81
+    newTag: 2.0.22
 
 replacements:
   - source:
