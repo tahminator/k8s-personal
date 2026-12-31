@@ -17,6 +17,8 @@ spec:
       app: eml
   template:
     metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2026-12-31T06:30:00Z"
       labels:
         app: eml
         version: "N/A"
